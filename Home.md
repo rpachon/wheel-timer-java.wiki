@@ -5,7 +5,7 @@ See [here](http://lwn.net/Articles/156329/) for more details.<BR>
 ## Some tips on timers
 First of all, Timer management is not as easy as it seems in the java world. Lots of people make research/benchmark on the web on this subject.<BR>
 The bigger mistake is about accuracy. Indeed what about:<BR>
-Thread.sleep(1)
+`Thread.sleep(1)`
 Will it really sleep for 1 ms or not ?<BR>
 The answer is: depends of your system.<BR>
 In order to illustrate this point I will launch 2 benchmarks.<BR>
@@ -21,18 +21,9 @@ I will make 5 runs.<BR>
 I consider that all command must timeout after 1 second.<BR>
 ### First run
 Timer will tick every 1 ms. Means that timer will check if command timeout every 1 ms.<BR>
-```-------------------------------- SUMMARY (end to end)------------------------------------------------------------
-Percentile   run1         run2         run3         run4         run5      % Variation
-50:        889192,45    889192,45    889192,45    889192,45    889192,45         0,00
-90:       1023410,18    989855,74    989855,74    989855,74    989855,74         0,00
-99:       1375731,71    989855,74   1056964,61    989855,74    989855,74         4,32
-99.9:     1509949,44   1056964,61   1107296,26    989855,74    989855,74         7,33
-99.99:    1509949,44   1056964,61   1174405,12    989855,74    989855,74        11,06
-99.999:   1509949,44   1056964,61   1174405,12    989855,74    989855,74        11,06
-worst:    1509949,44   1056964,61   1174405,12    989855,74    989855,74        11,06
--------------------------------------------------------------------------------------------------------------------
+
 And now Timer will tick every 5 ms. Means that timer will check if command timeout every 5 ms.<BR>
- -------------------------------------------------------------------------------------------------------------------
+
 
 
 
