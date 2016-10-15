@@ -5,7 +5,7 @@ See [here](http://lwn.net/Articles/156329/) for more details.<BR>
 ## Some tips on timers
 First of all, Timer management is not as easy as it seems in the java world. Lots of people make research/benchmark on the web on this subject.<BR>
 The bigger mistake is about accuracy. Indeed what about:<BR>
-`Thread.sleep(1)`
+`Thread.sleep(1)`<BR>
 Will it really sleep for 1 ms or not ?<BR>
 The answer is: depends of your system.<BR>
 In order to illustrate this point I will launch 2 benchmarks.<BR>
