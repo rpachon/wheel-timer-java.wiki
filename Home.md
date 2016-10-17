@@ -26,7 +26,18 @@ worst:    1375731,71   1107296,26   1107296,26   1107296,26   1107296,26        
 -------------------------------------------------------------------------------------------------------------------
 ```
 So as you can see the fact that some commands timeout between 989 ms and 1s3 is due to the accuracy of ScheduledExecutorService.<BR> In fact Java is not a good language in order to manage timeout. Because of the accuracy of ```System.nanoTime()```.<BR>
-If you use Timer instead of ScheduledExecutorService, you will have a better accuracy for the foirst 50e centile:<BR>
+```java
+public void start() {
+        ScheduledService.scheduleAtFixedRate(new Runnable() {
+            @Override
+            public void run() {
+                tick();
+            }
+        }, tickDurationInMillis, tickDurationInMillis, TimeUnit.MILLISECONDS);
+    }
+```
+<BR>
+If you use java.util.Timer instead of java.util.concurrent.ScheduledExecutorService, you will have a better accuracy for the first 50e centile:<BR>
 ```java
 public void start() {
         Timer timer = new Timer("timer", true);
