@@ -70,6 +70,40 @@ Let's have a look to this example:<BR>
 When you read this article it looks pretty good. I took his code, I test it and what append ? I got exactly the same result ! Cool I will implement it in my Wheel Timer.<BR>
 But real life is not as easy as it seems. This benchmark is totally out of context ! See: <B>
 ```java
+public void start() {
+        service.execute(new Runnable() {
+            @Override
+            public void run() {
+                while(true) {
+                    final long end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(tickDurationInMillis);
+                    long timeLeft = TimeUnit.MILLISECONDS.toNanos(tickDurationInMillis);
+                    do {
+
+                        if (timeLeft > TimeUnit.MILLISECONDS.toNanos(2))
+                            try {
+                                Thread.sleep (1);
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                        else
+                        if (timeLeft > TimeUnit.MILLISECONDS.toNanos(1))
+
+                            try {
+                                Thread.sleep(0);
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+
+                        timeLeft = end - System.nanoTime();
+
+                    } while (timeLeft > 0);
+
+                    tick();
+
+                }
+            }
+        });
+    }
 ```
 ```Results
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
