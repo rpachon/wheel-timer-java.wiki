@@ -10,10 +10,10 @@ Java(TM) SE Runtime Environment (build 1.8.0_102-b14)<BR>
 Java HotSpot(TM) 64-Bit Server VM (build 25.102-b14, mixed mode)<BR>
 ### Benchmark
 I use [JLBH](http://www.rationaljava.com/2016/04/jlbh-introducing-java-latency.html) with following parameters:<BR>
-1_000_000 commands per seconds during 10 seconds.<BR>
+1 000 000 commands per second during 10 seconds. (so a total of 10 000 000 commands during 10 secondes)<BR>
 I will make 5 runs.<BR>
 I consider that all command must timeout after 1 second.<BR>
-````Resultat````
+```
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
 Percentile   run1         run2         run3         run4         run5      % Variation
 50:        989855,74    989855,74    989855,74    989855,74    989855,74         0,00
@@ -24,3 +24,32 @@ Percentile   run1         run2         run3         run4         run5      % Var
 99.999:   1375731,71   1107296,26   1107296,26   1107296,26   1107296,26         0,00
 worst:    1375731,71   1107296,26   1107296,26   1107296,26   1107296,26         0,00
 -------------------------------------------------------------------------------------------------------------------
+```
+So as you can see the fact that some commands timeout between 989 ms and 1s3 is due to the accuracy of ScheduledExecutorService.<BR> In fact Java is not a good language in order to manage timeout. Because of the accuracy of ```System.nanoTime()```.<BR>
+If you use Timer instead of ScheduledExecutorService, you will have a better accuracy for the foirst 50e centile:<BR>
+```java
+public void start() {
+        Timer timer = new Timer("timer", true);
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                tick();
+            }
+        }, 0, tickDurationInMillis);
+    }
+```
+and the results:
+```Resultat
+-------------------------------- SUMMARY (end to end)------------------------------------------------------------
+Percentile   run1         run2         run3         run4         run5      % Variation
+50:       1056964,61   1023410,18   1023410,18   1023410,18   1023410,18         0,00
+90:       1442840,58   1107296,26   1107296,26   1107296,26   1107296,26         0,00
+99:       1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
+99.9:     1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
+99.99:    1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
+99.999:   1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
+worst:    1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
+-------------------------------------------------------------------------------------------------------------------
+```
+But now consider you should consider a real world where a few commands only will timeout.
+
