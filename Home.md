@@ -62,7 +62,7 @@ Percentile   run1         run2         run3         run4         run5      % Var
 worst:    1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
 -------------------------------------------------------------------------------------------------------------------
 ```
-But now if you consider a real world where a few commands only will timeout, you can imagine that all should run fine. 
+But now if you consider a real world where a few commands only will timeout, you can imagine that all should run better. 
 (benchmark coming soon)
 ### The benchmark mistake
 To be honest I never test my implementation in a real world so I can't affirm that results will be similar. Indeed it s a really dangerous way to think that benchmark can prove everything.<BR>
