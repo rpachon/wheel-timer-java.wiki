@@ -25,7 +25,7 @@ Percentile   run1         run2         run3         run4         run5      % Var
 worst:    1375731,71   1107296,26   1107296,26   1107296,26   1107296,26         0,00
 -------------------------------------------------------------------------------------------------------------------
 ```
-So as you can see the fact that some commands timeout between 989 ms and 1s3 is due to the accuracy of ScheduledExecutorService.<BR> In fact Java is not a good language in order to manage timeout. Because of the accuracy of ```System.nanoTime()```.<BR>
+So as you can see the fact that some commands timeout between 989 ms and 1s3 is due to the accuracy of ScheduledExecutorService.<BR> In fact Java is not a good language in order to manage timeout. Essentially because of the accuracy of System.nanoTime() and the GC pause.<BR>
 ```java
 public void start() {
         ScheduledService.scheduleAtFixedRate(new Runnable() {
@@ -37,7 +37,7 @@ public void start() {
     }
 ```
 <BR>
-If you use java.util.Timer instead of java.util.concurrent.ScheduledExecutorService, you will have a better accuracy for the first 50e centile:<BR>
+If you use java.util.Timer instead of java.util.concurrent.ScheduledExecutorService, you will have a better accuracy for the first 50e centiles:<BR>
 ```java
 public void start() {
         Timer timer = new Timer("timer", true);
@@ -62,7 +62,7 @@ Percentile   run1         run2         run3         run4         run5      % Var
 worst:    1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
 -------------------------------------------------------------------------------------------------------------------
 ```
-But now consider you should consider a real world where a few commands only will timeout.
+But now you should consider a real world where a few commands only will timeout.
 ### The benchmark mistake
 To be honest I never test my implementation in a real world so I can't affirm that results will be similar. Indeed it s a really dangerous way to think that benchmark can prove everything.<BR>
 Let's have a look to this example:<BR>
