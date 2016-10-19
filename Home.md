@@ -12,7 +12,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.102-b14, mixed mode)<BR>
 I use [JLBH](http://www.rationaljava.com/2016/04/jlbh-introducing-java-latency.html) with following parameters:<BR>
 1 000 000 commands per second during 10 seconds. (so a total of 10 000 000 commands during 10 secondes)<BR>
 I will make 5 runs.<BR>
-I consider that all command must timeout after 1 second.<BR>
+**I consider that all command must timeout after 1 second.**<BR>
 ```
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
 Percentile   run1         run2         run3         run4         run5      % Variation
@@ -62,13 +62,14 @@ Percentile   run1         run2         run3         run4         run5      % Var
 worst:    1442840,58   1107296,26   1107296,26   1174405,12   1174405,12         3,88
 -------------------------------------------------------------------------------------------------------------------
 ```
-But now you should consider a real world where a few commands only will timeout.
+But now if you consider a real world where a few commands only will timeout, you can imagine that all should run fine. 
+(benchmark coming soon)
 ### The benchmark mistake
 To be honest I never test my implementation in a real world so I can't affirm that results will be similar. Indeed it s a really dangerous way to think that benchmark can prove everything.<BR>
 Let's have a look to this example:<BR>
 [benchmark for a better sleep](http://andy-malakov.blogspot.fr/2010/06/alternative-to-threadsleep.html)
-When you read this article it looks pretty good. I took his code, I test it and what append ? I got exactly the same result ! Cool I will implement it in my Wheel Timer.<BR>
-But real life is not as easy as it seems. This benchmark is totally out of context ! See: <B>
+When you read this article it looks pretty good. Indeed the fact to control by my own the current and remaining time will help for accuracy for sure! I took his code, I test it and what append ? I got exactly the same result ! Better accuracy ! Cool I will implement it in my Wheel Timer.<BR>
+But real life is not as easy as it seems. This benchmark is totally out of context ! See by yourself: <B>
 ```java
 public void start() {
         service.execute(new Runnable() {
@@ -89,7 +90,7 @@ public void start() {
                         if (timeLeft > TimeUnit.MILLISECONDS.toNanos(1))
 
                             try {
-                                Thread.sleep(0);
+                                Thread.sleep(0); // Or Thread.yield()
                             } catch (InterruptedException e) {
                                 e.printStackTrace();
                             }
@@ -117,4 +118,5 @@ Percentile   run1         run2         run3         run4         run5      % Var
 worst:    1577058,30   1174405,12   1174405,12   1174405,12   1174405,12         0,00
 -------------------------------------------------------------------------------------------------------------------
 ```
-it is the worst accuracy of all run.
+it is the worst accuracy of all run. More than 100 ms for the 50e centile.<BR>
+So that's why I keep going with java.util.Timer unless someone point me a mistake.
