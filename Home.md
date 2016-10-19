@@ -12,7 +12,7 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.102-b14, mixed mode)<BR>
 I use [JLBH](http://www.rationaljava.com/2016/04/jlbh-introducing-java-latency.html) with following parameters:<BR>
 1 000 000 commands per second during 10 seconds. (so a total of 10 000 000 commands during 10 secondes)<BR>
 I will make 5 runs.<BR>
-**I consider that all command must timeout after 1 second.**<BR>
+**I consider that all commands must timeout after 1 second.**<BR>
 ```
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
 Percentile   run1         run2         run3         run4         run5      % Variation
