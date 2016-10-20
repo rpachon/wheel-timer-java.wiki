@@ -67,8 +67,8 @@ worst:    1442840,58   1107296,26   1107296,26   1174405,12   1174405,12        
 But now I have to understand the worst.
 ### Study the worst
 In performance, it is really important to not say: "My 99e centiles is OK, anyway for the worst, probably a grain of sand"<BR>
-But this is a very big mistake. Indeed you have to understand why you got this worst in order to improve your system.<BR>
-For mine, I can explain the 1.4s by looking into the gc log. And I found a big GC pause of ~360ms. So this can be fix by tunning the GC.<BR>
+It is a very big mistake. Indeed you have to understand why you got this worst in order to improve your system.<BR>
+For mine, I can explain the 1.4s by looking into the gc log. And I found a big GC pause of ~360ms. So this can be fix by tuning the GC.<BR>
 After modifying some GC parameters I delete the worst:
 ```Results
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
