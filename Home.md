@@ -124,4 +124,4 @@ worst:    1577058,30   1174405,12   1174405,12   1174405,12   1174405,12        
 ```
 it is the worst accuracy of all run. More than 100 ms for the 50e centile.<BR>
 So that's why I keep going with java.util.Timer unless someone point me a mistake.<BR>
-And it is the reason why you have to simulate CPU work when you benchmark your system. In order to be as close as possible to the reality.<BR>
+And it is the reason why you have to simulate CPU work when you benchmark your system. In order to be as close as possible to the reality.<BR> Os are able to mix heavy computation thread with light computation thread.
