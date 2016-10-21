@@ -140,6 +140,6 @@ Percentile   run1         run2         run3         run4         run5      % Var
 worst:    1174405,12   1174405,12   1174405,12   1174405,12   1174405,12         0,00
 -------------------------------------------------------------------------------------------------------------------
 ```
-it is the worst accuracy of all run. More than 100 ms for the 50e centile.<BR>
+It is the worst accuracy of all run. More than 100 ms for the 50e centile.<BR>
 So that's why I keep going with java.util.Timer unless someone point me a mistake.<BR>
-The point here is that you have to simulate real CPU work when you want to test something. In order to be as close as possible to the reality.<BR> Os are able to mix heavy computation thread with light computation thread and then to optimize execution.
+The point here is that this code is really more accurate than the java.util.Timer out of context. But in a production environment were CPU are really used the costs or accuracy are amortized. So you have to simulate real CPU work when you want to test something, in order to be as close as possible to the reality.<BR> Real code are able to mix heavy operation with light operation and then to optimize execution.
