@@ -6,7 +6,7 @@ See [here](http://lwn.net/Articles/156329/) for more details.<BR>
 ### Specificity
 I launch 1 000 000 commands per second during 10 seconds.<BR>
 Each command must timeout after 2 seconds.<BR>
-Times are in microsecond (µs).<BR>
+Times are in microsecond (µs) except Min and Max in nanosecond (ns).<BR>
 ### System
 core I7 920 24GB RAM (tribands), linux mint 18 4.4.0-38-generic x86_64 x86_64 x86_64 GNU/Linux <BR>
 java version "1.8.0_102"<BR>
