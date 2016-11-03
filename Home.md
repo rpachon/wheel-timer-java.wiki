@@ -80,5 +80,3 @@ What we can say when we study the code is:<BR>
 <BR>
 <BR>
 Firstly, in a real world commands should not time out (or a little percentage). So it means less command to cascade and better latency.<BR>
-But in order to improve the wheel timer I will have to reduce the cascade time and/or the lock done by the cascade time.<BR>
-Coming soon
