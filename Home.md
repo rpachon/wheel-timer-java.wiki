@@ -80,3 +80,19 @@ What we can say when we study the code is:<BR>
 <BR>
 <BR>
 Firstly, in a real world commands should not time out (or a little percentage). So it means less command to cascade and better latency.<BR>
+#### For my real needs
+Test with 100 commands per second during 2 mins:
+```Result
+-------------------------------- SUMMARY (end to end)------------------------------------------------------------
+Percentile   run1         run2         run3         run4         run5      % Variation
+50:       2046820,35   2046820,35   2046820,35   2046820,35   2046820,35         0,00
+90:       2046820,35   2046820,35   2046820,35   2046820,35   2046820,35         0,00
+99:       2046820,35   2046820,35   2046820,35   2046820,35   2046820,35         0,00
+99.9:     2046820,35   2046820,35   2046820,35   2046820,35   2046820,35         0,00
+99.99:    2046820,35   2046820,35   2046820,35   2046820,35   2046820,35         0,00
+worst:    2046820,35   2046820,35   2046820,35   2046820,35   2046820,35         0,00
+-------------------------------------------------------------------------------------------------------------------
+Min= 2019297741
+Max= 2075965460
+```
+And indeed I consider that all commands time out after 2 seconds but for my real needs commands should never time out.
