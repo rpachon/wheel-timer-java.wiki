@@ -78,6 +78,7 @@ What we can say when we study the code is:<BR>
 - there is too expensive code the add and the cascade code. The cascade code is really more expensive that the add.
 - because there is a lock on the cascade code add of new commands is postponed from the time of the cascade.
 <BR>
+<BR>
 Firstly, in a real world commands should not time out (or a little percentage). So it means less command to cascade and better latency.<BR>
 But in order to improve the wheel timer I will have to reduce the cascade time and/or the lock done by the cascade time.<BR>
 Coming soon
