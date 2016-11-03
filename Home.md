@@ -30,7 +30,7 @@ Min= 2057670878
 Max= 5598079123
 ```
 As you can see in this first run there is a big mistake. The worst is about 5 seconds time out when it should be 2 seconds.<BR>
-#### Study the worst
+### Study the worst
 In performance, it is really important to not say: "My 99e centiles is OK, anyway for the worst, probably a grain of sand"<BR>
 It is a very big mistake. Indeed you have to understand why you got this worst in order to improve your system.<BR>
 After investigating I found that mine was due to a full GC:
@@ -73,14 +73,14 @@ Min= 2040888366
 Max= 2224940359
 ```
 So here are the real limit of the code ~200ms.
-#### Study the code
+### Study the code
 What we can say when we study the code is:<BR>
 - there is too expensive code the add and the cascade code. The cascade code is really more expensive that the add.
 - because there is a lock on the cascade code add of new commands is postponed from the time of the cascade.
 <BR>
 <BR>
 Firstly, in a real world commands should not time out (or a little percentage). So it means less command to cascade and better latency.<BR>
-#### For my real needs
+### For my real needs
 Test with 100 commands per second during 2 mins:
 ```Result
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
