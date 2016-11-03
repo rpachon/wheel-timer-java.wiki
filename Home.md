@@ -49,4 +49,8 @@ worst:    2214592.51   2214592.51   2483027.97   2214592.51   2214592.51        
 Min: 2000620292
 Max: 2429894372
 ```
-Looks better !
+Looks better! But I still have this 186 ms pause:
+```GC
+[PSYoungGen: 611819K->87037K(320000K)] 1192603K->798843K(1718272K), 0.1863217 secs] [Times: user=1.25 sys=0.02, real=0.19 secs] 
+2016-11-03T17:20:53.563+0100: 33.021: Total time for which application threads were stopped: 0.1865659 seconds
+```
