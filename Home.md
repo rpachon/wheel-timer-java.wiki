@@ -81,7 +81,7 @@ What we can say when we study the code is:<BR>
 <BR>
 Firstly, in a real world commands should not time out (or a little percentage). So it means less command to cascade and better latency.<BR>
 ### For my real needs
-Test with 100 commands per second during 2 mins:
+Test with 100 commands per second during 2 mins:<BR>
 ```Result
 -------------------------------- SUMMARY (end to end)------------------------------------------------------------
 Percentile   run1         run2         run3         run4         run5      % Variation
