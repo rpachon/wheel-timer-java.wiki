@@ -75,8 +75,9 @@ Max= 2224940359
 So here are the real limit of the code ~200ms.
 ### Study the code
 What we can say when we study the code is:<BR>
-    - there is too expensive code the add and the cascade code. The cascade code is really more expensive that the add.
-    - because there is a lock on the cascade code add of new commands is postponed from the time of the cascade.<BR>
+- there is too expensive code the add and the cascade code. The cascade code is really more expensive that the add.
+- because there is a lock on the cascade code add of new commands is postponed from the time of the cascade.
+
 Firstly, in a real world commands should not time out (or a little percentage). So it means less command to cascade and better latency.<BR>
 ### For my real needs
 Test with 100 commands per second during 2 mins:<BR>
